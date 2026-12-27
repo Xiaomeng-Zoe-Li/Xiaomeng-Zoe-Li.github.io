@@ -5,25 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV | Xiaomeng Li</title>
   <meta name="description" content="Curriculum vitae of Xiaomeng Li.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header"><div>
-    <a class="brand" href="index.html">Xiaomeng Li</a>
+  <header>
+    <a class="brand" href="index.html"><img src="wwu-logo.png" alt="">Xiaomeng Li</a>
     <nav aria-label="Main">
       <a href="index.html">Home</a>
       <a href="publications.html">Publications</a>
       <a href="teaching.html">Teaching</a>
       <a href="news.html">News</a>
       <a href="cv.html" aria-current="page">CV</a>
+      <a href="contact.html">Contact</a>
     </nav>
-  </div></header>
-
+  </header>
   <main>
-    <div class="page">
+    <div>
       <div class="cv-head">
         <h1>Curriculum Vitae</h1>
         <a href="Xiaomeng_Li_CV.pdf" download>Download PDF</a>
@@ -32,20 +29,6 @@
       <div id="cv"><p id="cv-status">Loading CV…</p></div>
     </div>
   </main>
-
-  <footer class="site-footer">
-    <div>
-      <p class="profiles">
-        <a href="mailto:lix21@wwu.edu">Email</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=E6rwiIgAAAAJ">Google Scholar</a>
-        <a href="https://orcid.org/0000-0002-0727-1263">ORCID</a>
-        <a href="https://www.researchgate.net/profile/Xiaomeng-Li-12">ResearchGate</a>
-        <a href="https://www.linkedin.com/in/xiaomeng-li-2a0627b4/">LinkedIn</a>
-      </p>
-      <p>Department of Languages, Literatures, and Cultures, Western Washington University</p>
-      <p>Miller Hall 218A, 516 High Street, Bellingham, WA 98225</p>
-    </div>
-  </footer>
   <script type="module">
     const base = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/";
     const box = document.getElementById("cv"), status = document.getElementById("cv-status");
