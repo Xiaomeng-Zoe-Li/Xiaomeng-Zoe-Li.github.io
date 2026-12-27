@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV | Xiaomeng Li</title>
+  <meta name="description" content="Curriculum vitae of Xiaomeng Li.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><div>
+    <a class="brand" href="index.html">Xiaomeng Li</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="publications.html">Publications</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="news.html">News</a>
+      <a href="beyond.html">Beyond Research</a>
+      <a href="cv.html" aria-current="page">CV</a>
+    </nav>
+  </div></header>
+
+  <main>
+    <div class="page">
+      <div class="cv-head">
+        <h1>Curriculum Vitae</h1>
+        <a href="Xiaomeng_Li_CV.pdf" download>Download PDF</a>
+      </div>
+      <!-- To update the CV, replace Xiaomeng_Li_CV.pdf with a new file of the same name -->
+      <div id="cv"><p id="cv-status">Loading CV…</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <p class="profiles">
+        <a href="mailto:lix21@wwu.edu">Email</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=E6rwiIgAAAAJ">Google Scholar</a>
+        <a href="https://orcid.org/0000-0002-0727-1263">ORCID</a>
+        <a href="https://www.researchgate.net/profile/Xiaomeng-Li-12">ResearchGate</a>
+        <a href="https://www.linkedin.com/in/xiaomeng-li-2a0627b4/">LinkedIn</a>
+      </p>
+      <p>Department of Languages, Literatures, and Cultures, Western Washington University</p>
+      <p>Miller Hall 218A, 516 High Street, Bellingham, WA 98225</p>
+    </div>
+  </footer>
+  <script type="module">
+    const base = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/";
+    const box = document.getElementById("cv"), status = document.getElementById("cv-status");
+    try {
+      const pdfjs = await import(base + "build/pdf.min.mjs");
+      // The worker must come from this site's origin, so wrap the CDN copy
+      const worker = new Blob([`import "${base}build/pdf.worker.min.mjs";`], { type: "text/javascript" });
+      pdfjs.GlobalWorkerOptions.workerPort = new Worker(URL.createObjectURL(worker), { type: "module" });
+      const pdf = await pdfjs.getDocument({ url: "Xiaomeng_Li_CV.pdf", cMapUrl: base + "cmaps/", cMapPacked: true }).promise;
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i), view = page.getViewport({ scale: 2.5 });
+        const sheet = document.createElement("div"), canvas = document.createElement("canvas");
+        sheet.className = "sheet";
+        canvas.width = view.width; canvas.height = view.height;
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", `CV page ${i} of ${pdf.numPages}`);
+        sheet.append(canvas);
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: view }).promise;
+        // Keep the links inside the CV clickable
+        for (const a of await page.getAnnotations()) {
+          if (!a.url) continue;
+          const [x1, y1, x2, y2] = view.convertToViewportRectangle(a.rect), link = document.createElement("a");
+          link.href = a.url; link.setAttribute("aria-label", a.url);
+          link.style.cssText = `left:${Math.min(x1, x2) / view.width * 100}%;top:${Math.min(y1, y2) / view.height * 100}%;width:${Math.abs(x2 - x1) / view.width * 100}%;height:${Math.abs(y2 - y1) / view.height * 100}%`;
+          sheet.append(link);
+        }
+        status.remove();
+        box.append(sheet);
+      }
+    } catch (e) {
+      console.error(e);
+      status.innerHTML = 'The preview could not load. <a href="Xiaomeng_Li_CV.pdf">Open the PDF</a> instead.';
+      box.prepend(status);
+    }
+  </script>
+</body>
+</html>
