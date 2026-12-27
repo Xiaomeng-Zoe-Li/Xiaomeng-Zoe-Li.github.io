@@ -50,12 +50,6 @@ nav a:hover, nav a[aria-current] { color: #fff; border-color: #fff; }
 .two h2 { margin-bottom: .75rem; }
 .two p { margin: 0; }
 
-.intro { max-width: 40rem; font-size: 1.4rem; }
-.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
-.photos figure { margin: 0; }
-.photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-.photos figcaption { color: var(--soft); margin-top: .4rem; }
-
 .page { padding-top: 3rem; padding-bottom: 5rem; }
 .page h1 { font-size: 2.6rem; font-weight: 500; margin-bottom: 1rem; }
 .page h2 { font-size: 1.85rem; font-weight: 500; margin-bottom: 1.25rem; }
@@ -87,7 +81,7 @@ sup { line-height: 0; }
 .site-footer .profiles { margin-bottom: 1rem; }
 
 @media (max-width: 860px) {
-  nav { gap: 0 1.1rem; font-size: 1.15rem; }
+  nav { gap: 0 1rem; font-size: 1.1rem; }
   .hero { padding: 1.5rem 1rem; }
   .card, .tiles, .two { grid-template-columns: 1fr; }
   .card img { aspect-ratio: 1; height: auto; }
